@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="appName">JobMatch</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://picsum.photos">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-dvh bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <span id="logo-mark" class="text-sky-600 size-8"></span>
+      <div class="flex-1">
+        <h1 class="text-xl font-semibold" data-bind="appName">JobMatch</h1>
+        <p class="text-sm text-slate-500" data-bind="tagline">Find talent and jobs near you</p>
+      </div>
+      <nav class="flex items-center gap-2">
+        <a href="recruiter.html" class="nav-btn">Recruiter</a>
+        <a href="seeker.html" class="nav-btn">Job Seeker</a>
+        <a href="preferences.html" class="icon-btn" title="Preferences">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" stroke="currentColor" stroke-width="1.5"/><path d="M19.4 15.5a1.7 1.7 0 0 0 .34 1.88l.05.05a2 2 0 1 1-2.83 2.83l-.05-.05a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V22a2 2 0 1 1-4 0v-.08a1.7 1.7 0 0 0-1-1.55 1.7 1.7 0 0 0-1.88.34l-.05.05A2 2 0 1 1 2.22 18l.05-.05a1.7 1.7 0 0 0 .34-1.88 1.7 1.7 0 0 0-1.55-1H1.0a2 2 0 1 1 0-4h.08a1.7 1.7 0 0 0 1.55-1 1.7 1.7 0 0 0-.34-1.88l-.05-.05A2 2 0 1 1 5 2.22l.05.05a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1-1.55V1.0a2 2 0 1 1 4 0v.08a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.05-.05A2 2 0 1 1 21.78 6l-.05.05a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1h.08a2 2 0 1 1 0 4h-.08a1.7 1.7 0 0 0-1.55 1Z" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+        <a href="help.html" class="icon-btn" title="Help">
+          <svg class="size-5" viewBox="0 0 24 24" fill="none"><path d="M12 17h.01M9.09 9a3 3 0 1 1 5.82 1c0 2-3 2-3 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10">
+    <section class="grid sm:grid-cols-2 gap-6 items-stretch">
+      <a href="recruiter.html" class="card group">
+        <div class="flex items-center gap-3">
+          <span class="i-badge">1</span>
+          <h2 class="text-xl font-semibold" data-bind="recruiterCardTitle">Find Candidates Near You</h2>
+        </div>
+        <p class="text-slate-600" data-bind="recruiterCardDesc">See nearby candidates first, then filter by skills, experience and CTC.</p>
+        <img class="rounded-xl w-full h-40 object-cover mt-4" src="https://picsum.photos/640/240" alt="">
+      </a>
+
+      <a href="seeker.html" class="card group">
+        <div class="flex items-center gap-3">
+          <span class="i-badge">2</span>
+          <h2 class="text-xl font-semibold" data-bind="seekerCardTitle">Create or Edit Your Profile</h2>
+        </div>
+        <p class="text-slate-600" data-bind="seekerCardDesc">Apply once, get a Profile ID, and update availability anytime.</p>
+        <img class="rounded-xl w-full h-40 object-cover mt-4" src="https://picsum.photos/640/241" alt="">
+      </a>
+    </section>
+
+    <section class="mt-10">
+      <div class="card">
+        <h3 class="text-lg font-semibold mb-2" data-bind="privacyHeading">Privacy</h3>
+        <p class="text-slate-600" data-bind="privacyCopy">Recruiters see masked phone numbers. Full contact is shown only on request, with status required.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-sm text-slate-500 flex items-center gap-3">
+      <span id="logo-name" class="text-slate-700 size-5"></span>
+      <span data-bind="footer">© 2025 JobMatch</span>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

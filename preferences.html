@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="prefsPageTitle">Preferences • JobMatch</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-dvh bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="index.html" class="icon-btn" title="Home">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none"><path d="M4 12L12 4l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 11v9h10v-9" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <h1 class="text-xl font-semibold" data-bind="prefsPageTitle">Preferences</h1>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-4 py-6 grid gap-6">
+    <section class="card">
+      <h2 class="text-lg font-semibold mb-3" data-bind="backupHeading">Backup & Restore</h2>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="btnExport" class="btn">Export data (.json)</button>
+        <label class="btn-secondary cursor-pointer">
+          <input id="fileImport" type="file" accept="application/json" class="hidden">
+          <span data-bind="importLabel">Import data</span>
+        </label>
+        <label class="flex items-center gap-2">
+          <span class="text-sm text-slate-600" data-bind="filenameLabel">Backup name</span>
+          <input id="backupName" class="input w-56" placeholder="jobmatch-backup.json">
+        </label>
+      </div>
+      <p id="prefMsg" class="text-sm text-emerald-600 mt-2"></p>
+    </section>
+
+    <section class="card">
+      <h2 class="text-lg font-semibold mb-3" data-bind="themeHeading">Theme</h2>
+      <p class="text-sm text-slate-500" data-bind="themeNote">Light mode is the default. Dark mode can be enabled later.</p>
+      <label class="flex items-center gap-2 mt-2">
+        <input id="darkToggle" type="checkbox" class="toggle" disabled>
+        <span class="text-sm text-slate-600" data-bind="darkLabel">Enable dark mode</span>
+      </label>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/prefs.js"></script>
+</body>
+</html>

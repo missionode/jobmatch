@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-bind="seekerPageTitle">Job Seeker • JobMatch</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    .skills-wrap{position:relative}
+    .chips{display:flex;flex-wrap:wrap;gap:.375rem}
+    .chip{display:inline-flex;align-items:center;gap:.375rem;background:#e2e8f0;color:#0f172a;border-radius:.5rem;padding:.25rem .5rem;font-size:.875rem}
+    .chip button{background:transparent;border:0;cursor:pointer;line-height:1}
+    .dropdown{position:absolute;z-index:30;inset-inline:0;top:100%;background:#fff;border:1px solid #e2e8f0;border-radius:.5rem;box-shadow:0 8px 24px rgba(0,0,0,.08);max-height:240px;overflow:auto;margin-top:.25rem}
+    .dropdown-item{padding:.5rem .75rem;cursor:pointer}
+    .dropdown-item:hover{background:#f1f5f9}
+  </style>
+</head>
+<body class="min-h-dvh bg-slate-50 text-slate-900">
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <a href="index.html" class="icon-btn" title="Home">
+        <svg class="size-5" viewBox="0 0 24 24" fill="none"><path d="M4 12L12 4l8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M7 11v9h10v-9" stroke="currentColor" stroke-width="1.5"/></svg>
+      </a>
+      <h1 class="text-xl font-semibold" data-bind="seekerPageTitle">Apply / Edit Profile</h1>
+      <div class="ml-auto flex items-center gap-2">
+        <a href="preferences.html" class="nav-btn">Preferences</a>
+        <a href="help.html" class="nav-btn">Help</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-6 grid lg:grid-cols-2 gap-6">
+    <section class="card">
+      <h2 class="text-lg font-semibold mb-3" data-bind="applyHeading">Create profile</h2>
+      <form id="applyForm" class="grid gap-3">
+        <input class="input" name="name" placeholder="Full name" required>
+        <input class="input" type="tel" name="phone" placeholder="Phone number" maxlength="15" required>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input class="input" name="role" placeholder="Target role (e.g., Frontend Developer)" required>
+          <select class="input" name="seniority">
+            <option value="">Seniority</option>
+            <option>Intern</option>
+            <option>Junior</option>
+            <option>Mid</option>
+            <option>Senior</option>
+            <option>Lead</option>
+            <option>Manager</option>
+          </select>
+        </div>
+
+        <div class="skills-wrap">
+          <label class="block text-sm text-slate-600 mb-1">Skills</label>
+          <div id="skillsChips" class="chips"></div>
+          <input id="skillsInput" class="input w-full mt-2" type="text" placeholder="Type to search and press Enter">
+          <div id="skillsDropdown" class="dropdown hidden"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600" data-bind="experienceLabel">Experience (years)</span>
+            <input class="input w-full" type="number" name="exp" min="0" step="0.5" required>
+          </label>
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600">Notice period (days)</span>
+            <input class="input w-full" type="number" name="notice" min="0" step="1" placeholder="0 if immediate">
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600">Current CTC</span>
+            <input class="input w-full" type="number" name="currentCtc" min="0" step="1000" placeholder="Optional">
+          </label>
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600" data-bind="ctcLabel">Expected CTC</span>
+            <input class="input w-full" type="number" name="ctc" min="0" step="1000" required>
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <select class="input" name="workMode">
+            <option value="">Work mode</option>
+            <option>Onsite</option>
+            <option>Hybrid</option>
+            <option>Remote</option>
+          </select>
+          <select class="input" name="empType">
+            <option value="">Employment type</option>
+            <option>Full-time</option>
+            <option>Contract</option>
+            <option>Internship</option>
+          </select>
+        </div>
+
+        <label class="flex items-center gap-2">
+          <input type="checkbox" id="useGeo" class="toggle" checked>
+          <span class="text-sm text-slate-600" data-bind="useGeoLabel">Use my current location</span>
+        </label>
+        <div id="manualLoc" class="hidden grid gap-2 md:grid-cols-2">
+          <input class="input" name="lat" placeholder="Latitude">
+          <input class="input" name="lng" placeholder="Longitude">
+        </div>
+        <input class="input" name="preferredLocations" placeholder="Preferred locations (comma separated cities)">
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input class="input" name="linkedin" placeholder="LinkedIn URL">
+          <input class="input" name="github" placeholder="GitHub/Portfolio URL">
+        </div>
+
+        <textarea class="input" name="summary" rows="3" placeholder="One-paragraph summary (key achievements, domains)"></textarea>
+
+        <label class="flex items-center gap-2">
+          <span class="w-32 text-sm text-slate-600" data-bind="availabilityLabel">Available</span>
+          <input class="toggle" type="checkbox" name="avail" checked>
+        </label>
+
+        <button class="btn mt-2" type="submit">Submit</button>
+        <p id="applyResult" class="text-sm text-emerald-600"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 class="text-lg font-semibold mb-3" data-bind="editHeading">Edit existing</h2>
+      <form id="lookupForm" class="flex gap-2">
+        <input class="input flex-1" name="id" placeholder="Profile ID" required>
+        <input class="input w-36" name="last3" placeholder="Last 3 digits of phone" required>
+        <button class="btn" type="submit">Load</button>
+      </form>
+
+      <form id="editForm" class="grid gap-3 mt-4 hidden">
+        <input class="input" name="name">
+        <input class="input" type="tel" name="phone" maxlength="15">
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input class="input" name="role" placeholder="Target role">
+          <select class="input" name="seniority">
+            <option value="">Seniority</option>
+            <option>Intern</option><option>Junior</option><option>Mid</option>
+            <option>Senior</option><option>Lead</option><option>Manager</option>
+          </select>
+        </div>
+
+        <div class="skills-wrap">
+          <label class="block text-sm text-slate-600 mb-1">Skills</label>
+          <div id="editSkillsChips" class="chips"></div>
+          <input id="editSkillsInput" class="input w-full mt-2" type="text" placeholder="Type to search and press Enter">
+          <div id="editSkillsDropdown" class="dropdown hidden"></div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600" data-bind="experienceLabel">Experience (years)</span>
+            <input class="input w-full" type="number" name="exp" min="0" step="0.5">
+          </label>
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600">Notice period (days)</span>
+            <input class="input w-full" type="number" name="notice" min="0" step="1">
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600">Current CTC</span>
+            <input class="input w-full" type="number" name="currentCtc" min="0" step="1000">
+          </label>
+          <label class="flex items-center gap-2">
+            <span class="w-36 text-sm text-slate-600" data-bind="ctcLabel">Expected CTC</span>
+            <input class="input w-full" type="number" name="ctc" min="0" step="1000">
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <select class="input" name="workMode">
+            <option value="">Work mode</option>
+            <option>Onsite</option><option>Hybrid</option><option>Remote</option>
+          </select>
+          <select class="input" name="empType">
+            <option value="">Employment type</option>
+            <option>Full-time</option><option>Contract</option><option>Internship</option>
+          </select>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3">
+          <label class="flex items-center gap-2">
+            <span class="w-32 text-sm text-slate-600">Latitude</span>
+            <input class="input" name="lat">
+          </label>
+          <label class="flex items-center gap-2">
+            <span class="w-32 text-sm text-slate-600">Longitude</span>
+            <input class="input" name="lng">
+          </label>
+        </div>
+
+        <input class="input" name="preferredLocations" placeholder="Preferred locations (comma separated)">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <input class="input" name="linkedin" placeholder="LinkedIn URL">
+          <input class="input" name="github" placeholder="GitHub/Portfolio URL">
+        </div>
+        <textarea class="input" name="summary" rows="3" placeholder="One-paragraph summary"></textarea>
+
+        <label class="flex items-center gap-2">
+          <span class="w-32 text-sm text-slate-600" data-bind="availabilityLabel">Available</span>
+          <input class="toggle" type="checkbox" name="avail">
+        </label>
+
+        <button class="btn mt-2" type="submit">Save changes</button>
+        <p id="editResult" class="text-sm text-emerald-600"></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+  <script src="js/seeker.js"></script>
+</body>
+</html>
